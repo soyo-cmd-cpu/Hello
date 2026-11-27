@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff0f6">
+<title>김소연 | 한국어 포트폴리오</title>
+<style>
+:root{--pink:#ef78aa;--deep:#d94f8c;--pale:#fff0f6;--blush:#ffe0ec;--ink:#493744;--muted:#8b7784;--white:#fff;--shadow:0 16px 40px #d66b9820}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:#fff9fc;color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:#fff9fce8;backdrop-filter:blur(14px);border-bottom:1px solid #f7dce8}.nav{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:18px}.brand{font-weight:900;color:var(--deep);letter-spacing:-.04em}.menu{display:flex;gap:22px;align-items:center}.menu a{font-size:.92rem;font-weight:700;color:#725b69}.menu a:hover{color:var(--deep)}.navbtn,.btn{border:0;border-radius:999px;padding:11px 18px;background:var(--pink);color:white;font-weight:800;box-shadow:0 7px 16px #ef78aa35}.navbtn:hover,.btn:hover{background:var(--deep);transform:translateY(-1px)}
+.hero{padding:72px 0 64px;background:radial-gradient(ellipse at 8% 5%,#ffe3ef 0,transparent 40%),linear-gradient(135deg,#fff9fc,#fff0f6)}.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:42px}.eyebrow{display:inline-block;padding:6px 12px;border-radius:99px;background:#ffe0ec;color:#c64c83;font-size:.82rem;font-weight:800}.hero h1{font-size:clamp(2.5rem,6vw,4.6rem);line-height:1.13;letter-spacing:-.06em;margin:18px 0}.hero h1 span{color:var(--deep)}.hero p{color:#806d79;max-width:540px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn.secondary{background:white;color:var(--deep);border:1px solid #f5bfd5;box-shadow:none}.scene-motion{position:relative;max-width:530px;margin-inline:auto;will-change:transform;transform-origin:center;touch-action:pan-y}.scene-motion svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 24px #bd6e9018)}.scene-caption{margin:10px auto 0;text-align:center;color:#9a7d8c;font-size:.85rem;max-width:440px}
+section{padding:72px 0}.section-head{text-align:center;margin:0 auto 34px;max-width:650px}.section-head .eyebrow{margin-bottom:10px}.section-head h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.04em;margin:8px 0}.section-head p{color:var(--muted);margin:0}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel{background:white;border:1px solid #f7e2eb;border-radius:24px;padding:28px;box-shadow:var(--shadow)}.panel h3{margin-top:0}.facts{display:grid;gap:12px}.fact{display:flex;gap:12px;align-items:flex-start}.fact b{min-width:76px;color:var(--deep)}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.tag{background:#fff0f6;border:1px solid #f9d5e4;border-radius:99px;padding:5px 11px;font-size:.84rem;color:#b94e7c}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.hobby-card,.like-card{background:white;border:1px solid #f5dce7;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}.art{background:linear-gradient(145deg,#fff1f7,#fce3ee);padding:14px}.art svg{width:100%;height:auto;display:block}.card-body{padding:20px;display:flex;flex-direction:column;align-items:flex-start;flex:1}.card-body h3{margin:0 0 7px}.card-body p{color:var(--muted);margin:0 0 16px;font-size:.94rem}.detail{margin-top:auto;border:1px solid #f0b9d1;background:white;color:var(--deep);padding:9px 15px;border-radius:99px;font-weight:800}.detail:hover{background:var(--pale)}
+.likes{background:#fff2f7}.like-card .art{background:linear-gradient(145deg,#fff7fa,#ffe5ef)}.like-card .card-body{min-height:160px}
+.contact{text-align:center;background:linear-gradient(135deg,#fff0f6,#fff9fc)}.email{display:inline-block;margin:12px 0 22px;color:var(--deep);font-weight:800;font-size:1.1rem}.footer{padding:22px;text-align:center;color:#a58c99;font-size:.84rem}
+/* 수영 캐릭터: 부드러운 자유형 동작 */
+.swim-character{transform-box:fill-box;transform-origin:center;animation:swim-glide 2.8s ease-in-out infinite}
+.swim-kick{transform-box:fill-box;transform-origin:20% 50%;animation:swim-kick .72s ease-in-out infinite alternate}
+.swim-reach{transform-box:fill-box;transform-origin:15% 85%;animation:swim-reach 2.2s ease-in-out infinite}
+.swim-pull{transform-box:fill-box;transform-origin:80% 15%;animation:swim-pull 2.2s ease-in-out infinite}
+.swim-ripple{animation:water-ripple 2.4s ease-in-out infinite}
+.swim-ripple.delay{animation-delay:1.2s}
+@keyframes swim-glide{0%,100%{transform:translateY(1px) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1deg)}}
+@keyframes swim-kick{from{transform:rotate(-8deg)}to{transform:rotate(9deg)}}
+@keyframes swim-reach{0%,100%{transform:rotate(0deg)}45%{transform:rotate(-7deg)}70%{transform:rotate(3deg)}}
+@keyframes swim-pull{0%,100%{transform:rotate(0deg)}45%{transform:rotate(10deg)}75%{transform:rotate(-3deg)}}
+@keyframes water-ripple{0%,100%{opacity:.35;transform:translateX(-3px)}50%{opacity:1;transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){.swim-character,.swim-kick,.swim-reach,.swim-pull,.swim-ripple{animation:none!important}}
+.motion-control{position:fixed;right:18px;bottom:18px;z-index:30;border:1px solid #f3bfd4;background:#fff;color:var(--deep);padding:10px 15px;border-radius:99px;font-weight:800;box-shadow:0 8px 24px #b65d8120}
+dialog{width:min(520px,calc(100% - 28px));border:1px solid #f3c6d9;border-radius:24px;padding:26px;background:#fffafd;color:var(--ink);box-shadow:0 24px 70px #7a3e5c40}dialog::backdrop{background:#51344855;backdrop-filter:blur(3px)}dialog h2{margin:0 0 10px;color:var(--deep)}dialog p{color:#806d79}.close{display:block;margin:18px 0 0 auto;background:var(--pink);color:white;border:0;border-radius:99px;padding:9px 17px;font-weight:800}
+@media(max-width:760px){.wrap{width:min(100% - 28px,600px)}.nav{min-height:64px}.menu{gap:10px;flex-wrap:wrap;justify-content:flex-end}.menu a{font-size:.78rem}.navbtn{display:none}.hero{padding:44px 0 48px}.hero-grid{grid-template-columns:1fr;gap:22px}.hero-copy{order:0}.scene-motion{order:1;width:100%;max-width:430px}.about-grid,.cards{grid-template-columns:1fr}.about-grid{gap:14px}.cards{gap:16px}section{padding:54px 0}.panel{padding:22px}.motion-control{right:12px;bottom:12px;font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#home">Soyeon’s Portfolio ♡</a><nav class="menu" aria-label="주요 메뉴"><a href="#about">소개</a><a href="#hobbies">취미</a><a href="#likes">좋아하는 것</a><a href="#contact">연락</a></nav><a class="navbtn" href="#contact">Contact ↗</a></div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid"><div class="hero-copy"><span class="eyebrow">HELLO, I'M SOYEON</span><h1>안녕하세요,<br>대학생 <span>김소연</span>입니다.</h1><p>가톨릭대학교 영어영문학부에서 배우고 성장하는 중이에요. 좋아하는 것들을 차곡차곡 모으고, 새로운 경험을 즐기는 저를 소개합니다.</p><div class="actions"><a class="btn" href="#about">저를 알아보기</a><a class="btn secondary" href="#hobbies">취미 구경하기</a></div></div>
+<div><div class="scene-motion" id="workshopScene" aria-label="귀여운 데이터 작업실 일러스트"><svg viewBox="0 0 520 420" role="img" aria-labelledby="worktitle"><title id="worktitle">분홍빛 데이터 작업실</title><defs><linearGradient id="room" x2="0" y2="1"><stop stop-color="#fff8fb"/><stop offset="1" stop-color="#fbdce9"/></linearGradient><linearGradient id="desk" x2="0" y2="1"><stop stop-color="#f8bfd6"/><stop offset="1" stop-color="#e99abd"/></linearGradient></defs><rect x="20" y="20" width="480" height="370" rx="34" fill="url(#room)"/><circle cx="420" cy="90" r="42" fill="#ffe7a9"/><rect x="62" y="62" width="148" height="128" rx="16" fill="#fff" stroke="#f1b6d0" stroke-width="6"/><path d="M83 157V132l25-18 23 12 28-35 29 20" fill="none" stroke="#e979a9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M85 170h105" stroke="#f4c9da" stroke-width="5" stroke-linecap="round"/><rect x="300" y="65" width="132" height="108" rx="14" fill="#fff" stroke="#f1b6d0" stroke-width="6"/><rect x="319" y="85" width="94" height="12" rx="6" fill="#ffd9e8"/><rect x="319" y="108" width="64" height="12" rx="6" fill="#f5a9c8"/><rect x="319" y="131" width="82" height="12" rx="6" fill="#e987b0"/><rect x="80" y="250" width="360" height="20" rx="10" fill="url(#desk)"/><path d="M110 270v80m300-80v80" stroke="#d98cac" stroke-width="14" stroke-linecap="round"/><rect x="178" y="205" width="160" height="94" rx="13" fill="#fff" stroke="#e9a0bf" stroke-width="7"/><rect x="193" y="220" width="130" height="62" rx="6" fill="#fff0f6"/><path d="M203 267v-18l22-13 19 9 22-25 25 19 21-10" fill="none" stroke="#df6599" stroke-width="5" stroke-linecap="round"/><rect x="226" y="300" width="65" height="9" rx="4" fill="#e6a2bf"/><path d="M250 309v14h18" stroke="#e6a2bf" stroke-width="7" stroke-linecap="round"/><g transform="translate(95 205)"><ellipse cx="0" cy="0" rx="30" ry="34" fill="#f4c8a8"/><path d="M-28-10q-4-42 30-32q34-1 28 35l-9-14-14-12-19 14z" fill="#795263"/><circle cx="-10" cy="0" r="3.5" fill="#493744"/><circle cx="10" cy="0" r="3.5" fill="#493744"/><path d="M-7 12q7 8 14 0" fill="none" stroke="#c66d8f" stroke-width="3" stroke-linecap="round"/><circle cx="-20" cy="10" r="6" fill="#f4a2ba"/><circle cx="20" cy="10" r="6" fill="#f4a2ba"/><path d="M-23 30q23-12 46 0v40h-46z" fill="#e982ac"/></g><g transform="translate(380 220)"><path d="M-28-5q-32-30-20-45q20-8 31 17q18-29 35-12q11 25-19 43z" fill="#b78362"/><ellipse cx="0" cy="20" rx="35" ry="29" fill="#fff"/><circle cx="-12" cy="10" r="4" fill="#493744"/><circle cx="12" cy="10" r="4" fill="#493744"/><ellipse cx="0" cy="20" rx="6" ry="4" fill="#e98ba9"/><path d="M-8 27q8 8 16 0" fill="none" stroke="#a86b78" stroke-width="3"/><circle cx="-23" cy="22" r="7" fill="#ffc4d7"/><circle cx="23" cy="22" r="7" fill="#ffc4d7"/></g><g fill="#ef78aa"><path d="M250 55l6 13 13 6-13 6-6 13-6-13-13-6 13-6z"/><circle cx="270" cy="180" r="5"/><circle cx="55" cy="220" r="5"/></g></svg></div><p class="scene-caption">작은 데이터와 아이디어가 모여 새로운 이야기가 만들어지는, 소연의 귀여운 작업실이에요.</p></div></div></section>
+<section id="about"><div class="wrap"><div class="section-head"><span class="eyebrow">ABOUT ME</span><h2>조금 더 자세히, 저를 소개할게요</h2><p>배우는 과정과 일상의 즐거움을 소중하게 생각합니다.</p></div><div class="about-grid"><article class="panel"><h3>🌷 Profile</h3><div class="facts"><div class="fact"><b>이름</b><span>김소연</span></div><div class="fact"><b>학교</b><span>가톨릭대학교</span></div><div class="fact"><b>전공</b><span>영어영문학부</span></div><div class="fact"><b>이메일</b><span><a href="mailto:yeonleo820@gmail.com">yeonleo820@gmail.com</a></span></div></div></article><article class="panel"><h3>💗 My keywords</h3><p>언어와 문화에 관심이 많고, 좋아하는 취미를 통해 일상에 활력을 얻어요. 새로운 것을 천천히 배우며 저만의 시선으로 세상을 바라보고 싶습니다.</p><div class="tags"><span class="tag">호기심</span><span class="tag">꾸준함</span><span class="tag">따뜻한 감성</span><span class="tag">새로운 경험</span></div></article></div></div></section>
+<section id="hobbies"><div class="wrap"><div class="section-head"><span class="eyebrow">MY HOBBIES</span><h2>제가 즐겨 하는 취미</h2><p>응원하고, 물속을 가르고, 스크린 속 이야기에 빠져드는 시간.</p></div><div class="cards">
+<article class="hobby-card"><div class="art"><svg viewBox="0 0 320 220" role="img" aria-label="수영모와 물안경을 착용하고 자유형으로 헤엄치는 귀여운 사람 캐릭터">
+<defs><linearGradient id="poolWater" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e5f9ff"/><stop offset="1" stop-color="#b9eaf7"/></linearGradient><linearGradient id="swimSuit" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f28db7"/><stop offset="1" stop-color="#d95e96"/></linearGradient></defs>
+<rect width="320" height="220" rx="20" fill="url(#poolWater)"/>
+<path d="M0 52q22-10 44 0t44 0t44 0t44 0t44 0t44 0t56 0M0 178q22-10 44 0t44 0t44 0t44 0t44 0t44 0t56 0" fill="none" stroke="#8bd5ec" stroke-width="5" stroke-linecap="round"/>
+<g class="swim-ripple" opacity=".7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M28 91h38M245 75h34M42 145h27M252 151h34"/></g>
+<g class="swim-ripple delay" fill="none" stroke="#70c9e3" stroke-width="3" stroke-linecap="round"><path d="M18 128q14-8 28 0M266 126q14-8 28 0"/></g>
+<!-- streamlined body and kicking legs -->
+<g class="swim-character">
+<path d="M133 119q42-18 91-4q24 8 39 25q-35 8-67 4q-43-1-63-25z" fill="url(#swimSuit)"/>
+<g class="swim-kick"><path d="M233 133q26 2 42-13q12-8 19-3q-4 17-24 26q-18 9-39 2" fill="#f3c8a8" stroke="#e7a98f" stroke-width="2"/><path d="M229 140q27 12 48 6q13-3 20 5q-15 13-38 10q-21-1-37-13" fill="#f3c8a8" stroke="#e7a98f" stroke-width="2"/></g>
+</g>
+<!-- head, cap and goggles -->
+<g class="swim-character">
+<circle cx="112" cy="111" r="31" fill="#f3c8a8"/>
+<path d="M82 105q-3-34 27-38q32-2 37 30q-15-10-29-10q-19 0-35 18z" fill="#e77ca8"/>
+<path d="M88 104q11-9 22-7q11 2 19 8" fill="none" stroke="#8b6b91" stroke-width="7" stroke-linecap="round"/>
+<rect x="91" y="101" width="16" height="11" rx="5" fill="#b9efff" stroke="#5b9fb9" stroke-width="3"/><rect x="111" y="101" width="16" height="11" rx="5" fill="#b9efff" stroke="#5b9fb9" stroke-width="3"/><path d="M107 106h4" stroke="#5b9fb9" stroke-width="3"/>
+<path d="M104 123q8 6 15-1" fill="none" stroke="#bd718b" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M91 119q-8 6-12 0" fill="none" stroke="#e99ab3" stroke-width="3" stroke-linecap="round"/>
+</g>
+<!-- arm reaching forward in freestyle -->
+<g class="swim-reach"><path d="M133 112q22-26 44-43q17-13 29-7q8 6-2 15q-25 16-48 49" fill="none" stroke="#f3c8a8" stroke-width="17" stroke-linecap="round"/><path d="M198 68q10-11 20-8q7 3 4 10q-6 10-17 13" fill="#f3c8a8"/></g>
+<!-- opposite arm pulling through water -->
+<g class="swim-pull"><path d="M142 131q-12 19-28 28q-13 8-22-1" fill="none" stroke="#f3c8a8" stroke-width="15" stroke-linecap="round"/><path d="M92 158q-10 2-14-5" fill="none" stroke="#f3c8a8" stroke-width="10" stroke-linecap="round"/></g>
+<g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M190 43q18-10 34-2M214 91q18-4 28 5M72 174q-12 6-22 1"/></g>
+<g fill="#fff"><circle cx="57" cy="72" r="5"/><circle cx="267" cy="45" r="4"/><circle cx="282" cy="183" r="5"/></g>
+<path d="M51 111q12-7 23 0M250 112q12-7 23 0" fill="none" stroke="#74cde5" stroke-width="4" stroke-linecap="round"/>
+</svg></div><div class="card-body"><h3>🏊 수영하기</h3><p>물속에서 팔을 길게 뻗어 자유형으로 나아가요. 물살과 함께 리듬을 타면 몸도 마음도 개운해집니다.</p><button class="detail" data-detail="swim">자세히 보기 ↗</button></div></article>
+<article class="hobby-card"><div class="art"><svg viewBox="0 0 320 220" role="img" aria-label="야구장에서 모자를 쓰고 응원봉을 흔드는 캐릭터"><rect width="320" height="220" rx="20" fill="#fff0d9"/><path d="M0 145q160-95 320 0v75H0z" fill="#bce8c6"/><path d="M160 120l-85 75h170z" fill="#d9b58d"/><circle cx="160" cy="88" r="52" fill="#f3c8a8"/><path d="M108 80q-6-56 52-55q58 0 52 55z" fill="#e77ca8"/><path d="M94 78h132q-10 19-66 19q-48 0-66-19" fill="#d85b91"/><circle cx="143" cy="90" r="4" fill="#493744"/><circle cx="177" cy="90" r="4" fill="#493744"/><path d="M145 108q15 14 30 0" fill="none" stroke="#c66d8f" stroke-width="4" stroke-linecap="round"/><circle cx="125" cy="105" r="9" fill="#f4a2ba"/><circle cx="195" cy="105" r="9" fill="#f4a2ba"/><path d="M120 139q40-25 80 0v58h-80z" fill="#fff"/><path d="M115 150l-30-35" stroke="#f3c8a8" stroke-width="18" stroke-linecap="round"/><path d="M205 150l35-45" stroke="#f3c8a8" stroke-width="18" stroke-linecap="round"/><path d="M239 108l12-45" stroke="#e77ca8" stroke-width="12" stroke-linecap="round"/><path d="M248 65l8-16 8 16z" fill="#ffd36e"/><g fill="#e77ca8"><path d="M45 55l5 11 11 5-11 5-5 11-5-11-11-5 11-5z"/><path d="M274 165l5 11 11 5-11 5-5 11-5-11-11-5 11-5z"/></g></svg></div><div class="card-body"><h3>⚾ 야구 보기</h3><p>좋아하는 팀의 모자를 쓰고 응원봉을 번쩍! 중요한 순간에는 두 손을 꼭 모으고 경기를 지켜봐요.</p><button class="detail" data-detail="baseball">자세히 보기 ↗</button></div></article>
+<article class="hobby-card"><div class="art"><svg viewBox="0 0 320 220" role="img" aria-label="팝콘을 안고 영화 화면을 바라보는 캐릭터"><rect width="320" height="220" rx="20" fill="#e9e2fa"/><rect x="48" y="25" width="224" height="115" rx="14" fill="#554768"/><rect x="60" y="37" width="200" height="91" rx="8" fill="#a99ad0"/><path d="M160 52l10 25 27 2-21 17 7 26-23-15-23 15 7-26-21-17 27-2z" fill="#fff0b8"/><rect x="0" y="160" width="320" height="60" fill="#d2c6eb"/><g transform="translate(160 142)"><circle cx="0" cy="0" r="43" fill="#f3c8a8"/><path d="M-43-8q-4-44 43-45q47 1 43 45l-16-17-26-9-27 14z" fill="#765364"/><circle cx="-14" cy="2" r="4" fill="#493744"/><circle cx="14" cy="2" r="4" fill="#493744"/><path d="M-9 15q9 8 18 0" fill="none" stroke="#c66d8f" stroke-width="3"/><circle cx="-27" cy="13" r="8" fill="#f4a2ba"/><circle cx="27" cy="13" r="8" fill="#f4a2ba"/><path d="M-35 38q35-20 70 0v40h-70z" fill="#e981ad"/><rect x="-25" y="28" width="50" height="36" rx="8" fill="#fff"/><path d="M-20 32l8 25m8-25l8 25m8-25l8 25" stroke="#e77ca8" stroke-width="5"/><circle cx="-18" cy="25" r="11" fill="#fff4bd"/><circle cx="0" cy="20" r="11" fill="#fff4bd"/><circle cx="18" cy="25" r="11" fill="#fff4bd"/></g></svg></div><div class="card-body"><h3>🎬 영화 보기</h3><p>팝콘을 품에 안고 커다란 스크린을 바라봐요. 인상 깊은 장면과 여운을 오래 곱씹는 걸 좋아합니다.</p><button class="detail" data-detail="movie">자세히 보기 ↗</button></div></article>
+</div></div></section>
+<section class="likes" id="likes"><div class="wrap"><div class="section-head"><span class="eyebrow">LITTLE FAVORITES</span><h2>취미와는 또 다른, 좋아하는 것</h2><p>일상 곳곳에서 기분 좋은 행복을 주는 소중한 취향이에요.</p></div><div class="cards">
+<article class="like-card"><div class="art"><svg viewBox="0 0 320 190" role="img" aria-label="분홍 리본을 한 귀여운 강아지"><rect width="320" height="190" rx="20" fill="#fff0f6"/><ellipse cx="160" cy="160" rx="95" ry="13" fill="#f4c8dc"/><ellipse cx="160" cy="105" rx="70" ry="60" fill="#fff"/><ellipse cx="105" cy="83" rx="35" ry="48" fill="#b98c70"/><ellipse cx="215" cy="83" rx="35" ry="48" fill="#b98c70"/><circle cx="140" cy="100" r="6" fill="#493744"/><circle cx="180" cy="100" r="6" fill="#493744"/><ellipse cx="160" cy="119" rx="10" ry="7" fill="#493744"/><path d="M149 132q11 12 22 0" fill="none" stroke="#c66d8f" stroke-width="4" stroke-linecap="round"/><circle cx="126" cy="120" r="11" fill="#ffc4d7"/><circle cx="194" cy="120" r="11" fill="#ffc4d7"/><path d="M160 48l-22-20 7 31q15-7 30 0l7-31z" fill="#e77ca8"/><circle cx="160" cy="44" r="9" fill="#f8a9c8"/></svg></div><div class="card-body"><h3>🐶 강아지</h3><p>포근한 표정과 사랑스러운 행동만 봐도 마음이 몽글몽글해져요.</p><button class="detail" data-detail="dog">자세히 보기 ↗</button></div></article>
+<article class="like-card"><div class="art"><svg viewBox="0 0 320 190" role="img" aria-label="립스틱과 화장품을 귀엽게 배치한 그림"><rect width="320" height="190" rx="20" fill="#fff0f6"/><ellipse cx="160" cy="160" rx="105" ry="12" fill="#f4c8dc"/><rect x="70" y="70" width="48" height="78" rx="12" fill="#f7b5cf"/><rect x="77" y="42" width="34" height="44" rx="8" fill="#d85b91"/><rect x="82" y="28" width="24" height="20" rx="5" fill="#e77ca8"/><rect x="143" y="80" width="74" height="65" rx="12" fill="#fff" stroke="#f0a8c6" stroke-width="5"/><rect x="150" y="87" width="60" height="51" rx="8" fill="#ffd9e8"/><circle cx="180" cy="112" r="19" fill="#e77ca8"/><rect x="235" y="58" width="28" height="90" rx="8" fill="#f4c7da"/><rect x="239" y="38" width="20" height="28" rx="6" fill="#d85b91"/><path d="M130 45l6 13 13 6-13 6-6 13-6-13-13-6 13-6z" fill="#f6c85e"/></svg></div><div class="card-body"><h3>💄 화장품</h3><p>색감과 패키지를 구경하고, 나에게 어울리는 작은 변화를 찾아보는 걸 좋아해요.</p><button class="detail" data-detail="beauty">자세히 보기 ↗</button></div></article>
+<article class="like-card"><div class="art"><svg viewBox="0 0 320 190" role="img" aria-label="책 여러 권과 책갈피 그림"><rect width="320" height="190" rx="20" fill="#fff0f6"/><ellipse cx="160" cy="160" rx="105" ry="12" fill="#f4c8dc"/><g transform="rotate(-8 120 100)"><rect x="65" y="58" width="86" height="94" rx="8" fill="#e77ca8"/><rect x="74" y="68" width="68" height="74" rx="4" fill="#ffe8f1"/><path d="M108 80l8 18 20 2-15 13 5 20-18-11-18 11 5-20-15-13 20-2z" fill="#f2b8cf"/></g><g transform="rotate(7 210 100)"><rect x="158" y="48" width="95" height="104" rx="8" fill="#9ccfc5"/><rect x="168" y="58" width="75" height="84" rx="4" fill="#e9f7f3"/><path d="M181 80h49m-49 14h49m-49 14h34" stroke="#75b6a8" stroke-width="6" stroke-linecap="round"/><path d="M218 48v34l10-7 10 7V48" fill="#f6c85e"/></g></svg></div><div class="card-body"><h3>📚 책</h3><p>책장을 넘기며 새로운 세계와 생각을 만나는 시간이 좋아요.</p><button class="detail" data-detail="books">자세히 보기 ↗</button></div></article>
+</div></div></section>
+<section class="contact" id="contact"><div class="wrap"><span class="eyebrow">LET'S CONNECT</span><h2>반가운 인연을 기다립니다 💌</h2><p>궁금한 점이나 함께 나누고 싶은 이야기가 있다면 편하게 연락해 주세요.</p><a class="email" href="mailto:yeonleo820@gmail.com">yeonleo820@gmail.com</a><br><a class="btn" href="mailto:yeonleo820@gmail.com">메일 보내기 ↗</a></div></section>
+</main><footer class="footer">© 2026 김소연 · Made with ♡</footer>
+<button class="motion-control" id="motionToggle" type="button" aria-pressed="false">움직임 멈춤</button>
+<dialog id="detailDialog"><h2 id="dialogTitle">자세히 보기</h2><p id="dialogText"></p><button class="close" id="dialogClose" type="button">닫기</button></dialog>
+<script>
+(() => {
+ const details = {
+  swim:["수영하기","수영장 레인에서 자유형을 할 때는 한 팔을 앞으로 길게 뻗고 다른 팔로 물을 당겨요. 물속에서 호흡과 동작을 맞추며 천천히 나아가는 시간이 저에게는 상쾌한 리프레시입니다."],
+  baseball:["야구 보기","응원하는 팀의 모자와 응원봉을 챙겨 야구 경기를 봐요. 타석에 선 타자를 바라보며 두 손을 모으고, 안타가 나오면 누구보다 신나게 응원하는 순간을 좋아합니다."],
+  movie:["영화 보기","팝콘을 안고 스크린에 집중해요. 장면의 분위기와 인물의 감정을 따라가고, 영화가 끝난 뒤에도 기억에 남는 장면을 떠올리며 여운을 즐깁니다."],
+  dog:["강아지","강아지의 꼬리 흔들기와 포근한 눈빛은 하루의 피로를 잊게 해줘요. 함께 산책하고 곁에서 쉬는 소소한 순간을 소중히 생각합니다."],
+  beauty:["화장품","다양한 색조와 질감, 귀여운 패키지를 살펴보는 걸 좋아해요. 작은 색의 차이로 기분과 분위기를 바꿔보는 재미가 있습니다."],
+  books:["책","책은 익숙한 일상에서 잠깐 벗어나 새로운 관점과 이야기를 만날 수 있는 창이에요. 마음에 드는 문장과 장면을 오래 기억하려고 합니다."]
+ };
+ const dialog=document.getElementById("detailDialog");
+ document.querySelectorAll("[data-detail]").forEach(btn=>btn.addEventListener("click",()=>{
+   const item=details[btn.dataset.detail]; document.getElementById("dialogTitle").textContent=item[0];
+   document.getElementById("dialogText").textContent=item[1]; dialog.showModal();
+ }));
+ document.getElementById("dialogClose").addEventListener("click",()=>dialog.close());
+ dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
+ // Motion is confined to the standalone illustration; content and controls remain unobstructed.
+ const scene=document.getElementById("workshopScene"), toggle=document.getElementById("motionToggle");
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+ const mobile=window.matchMedia("(max-width: 760px), (pointer: coarse)");
+ let paused=reduced.matches, hidden=document.hidden, raf=0, start=0, mx=0,my=0,tx=0,ty=0,scrollY=0,tilt=0;
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ function setButton(){toggle.textContent=paused?"움직임 재생":"움직임 멈춤";toggle.setAttribute("aria-pressed",String(paused))}
+ function onPointer(e){if(mobile.matches||paused)return;const r=scene.getBoundingClientRect();mx=clamp((e.clientX-(r.left+r.width/2))/(r.width/2),-1,1)*7;my=clamp((e.clientY-(r.top+r.height/2))/(r.height/2),-1,1)*5}
+ function frame(t){
+   raf=0;if(paused||hidden||reduced.matches)return;
+   if(!start)start=t;
+   const phase=((t-start)%7000)/7000*Math.PI*2;
+   const floatY=Math.sin(phase)*5;
+   tx+=(mx-tx)*.045;ty+=(my-ty)*.045;
+   const targetScroll=-Math.min(20,Math.max(0,scrollY)*.035);
+   const targetTilt=mobile.matches?0:clamp(tx*.55,-4,4);
+   tilt+=(targetTilt-tilt)*.06;
+   scene.style.transform=`translate3d(${mobile.matches?0:tx}px,${floatY+targetScroll+(mobile.matches?0:ty*.35)}px,0) rotate(${tilt}deg)`;
+   raf=requestAnimationFrame(frame);
+ }
+ function run(){if(raf)cancelAnimationFrame(raf);raf=0;if(!paused&&!hidden&&!reduced.matches)raf=requestAnimationFrame(frame);else scene.style.transform="translate3d(0,0,0) rotate(0deg)"}
+ toggle.addEventListener("click",()=>{paused=!paused;setButton();run()});
+ window.addEventListener("pointermove",onPointer,{passive:true});
+ window.addEventListener("scroll",()=>{scrollY=window.scrollY},{passive:true});
+ document.addEventListener("visibilitychange",()=>{hidden=document.hidden;run()});
+ mobile.addEventListener?.("change",()=>{mx=my=tx=ty=tilt=0;run()});
+ reduced.addEventListener?.("change",()=>{if(reduced.matches)paused=true;setButton();run()});
+ setButton();run();
+})();
+</script>
+</body>
+</html>
